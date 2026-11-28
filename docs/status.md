@@ -8,6 +8,8 @@
 - Real microphone and spoken replies; use in a real mandi
 
 ## Next
+**Founder:** try it with a real microphone in Chrome, then publish the repository and live link.
+
 - Public repo and static live link
 - Demo video and pitch deck (kept outside this repository)
 

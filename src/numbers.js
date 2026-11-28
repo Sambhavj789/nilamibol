@@ -23,9 +23,9 @@ const OFFSETS = { sava: 0.25, sade: 0.5, sadhe: 0.5, sarhe: 0.5, paune: -0.25 };
 // These are also ordinary Hindi words ("likh do", "ke saath"), so alone they are not amounts.
 const AMBIGUOUS = new Set(['do', 'ek', 'sat', 'sath', 'tera', 'bara', 'one']);
 
-const RUPEE = new Set(['rupaye', 'rupye', 'rupay', 'rupya', 'rupaya', 'rupaiya', 'rupaiye', 'rupe', 'rupee', 'rupees', 'rupis', 'rs', 'inr'].map(fold));
+const RUPEE = new Set(['rupaye', 'rupae', 'rupye', 'rupay', 'rupya', 'rupaya', 'rupaiya', 'rupaiye', 'rupe', 'rupee', 'rupees', 'rupis', 'rs', 'inr'].map(fold));
 const UNITS = new Set(
-  ['crate', 'crates', 'kret', 'cret', 'karet', 'quintal', 'kvintal', 'kuintal', 'bora', 'boriya', 'boriyan', 'bag', 'bags', 'kilogram', 'kilo', 'kg', 'gram', 'gm', 'litre', 'liter', 'packet', 'pocket', 'piece', 'pis', 'pcs', 'dozen', 'darjan', 'bori', 'box', 'dabba', 'peti', 'bottle', 'meter', 'baje', 'tarikh', 'din', 'mahine'].map(fold),
+  ['crate', 'crates', 'kret', 'krets', 'cret', 'karet', 'kairet', 'kairets', 'kairat', 'katta', 'katte', 'kattha', 'baig', 'kuntal', 'quintal', 'kvintal', 'kuintal', 'bora', 'boriya', 'boriyan', 'bag', 'bags', 'kilogram', 'kilo', 'kg', 'gram', 'gm', 'litre', 'liter', 'packet', 'pocket', 'piece', 'pis', 'pcs', 'dozen', 'darjan', 'bori', 'box', 'dabba', 'peti', 'bottle', 'meter', 'baje', 'tarikh', 'din', 'mahine'].map(fold),
 );
 
 export const isRupeeWord = (token) => !!token && RUPEE.has(token.key);
@@ -120,7 +120,9 @@ function readGroup(tokens, start) {
   if (end === start) return null;
   let value = total + current;
   // "sava do rupaye" has an offset but no multiplier.
-  if (offset && current) value += offset;
+  // "saade 300" may be how "saade teen sau" gets written: that is 350, not 300.5.
+  const scale = !sawDigit || current % 100 ? 1 : current % 1000 ? 100 : 1000;
+  if (offset && current) value += offset * scale;
   if (!value) return null;
 
   const single = end - start === 1;

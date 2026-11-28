@@ -84,6 +84,38 @@ test('the same sentence in Devanagari', () => {
   assert.equal(c.total(), 4200);
 });
 
+test('a whole morning as the Hindi recogniser writes it', () => {
+  const c = clerk();
+  c.say('रामप्रसाद टमाटर 12 कैरेट साढ़े तीन सौ सलीम को');
+  assert.equal(c.total(), 4200);
+  c.say('रेट चार सौ');
+  assert.equal(c.total(), 4800);
+  c.say('हां');
+  assert.equal(c.lot.status, 'pakka');
+  c.say('शिवकुमार टमाटर दस क्रेट तीन सौ सलीम को');
+  assert.equal(c.ask.reply, 'Shivkumar: Yadav ya Verma?');
+  c.say('वर्मा');
+  assert.deepEqual([c.lot.farmer, c.lot.status], ['Shivkumar Verma', 'suna']);
+  c.say('बायर राजू');
+  assert.equal(c.lot.buyer, 'Raju');
+  c.say('मोहन प्याज 10 कट्टा ढाई सौ राजू को');
+  assert.deepEqual([c.lot.qty, c.lot.unit, c.total()], [10, 'bori', 2500]);
+  c.say('कैंसल');
+  assert.equal(c.lot.status, 'radd');
+  assert.match(c.say('रामप्रसाद का कितना देना है'), /Total 4,800 rupaye/);
+});
+
+test('a sure name is shown in list spelling while another field is asked', () => {
+  const c = clerk();
+  c.say('रामप्रसाद टमाटर साढ़े तीन सौ सलीम को');
+  assert.deepEqual([c.lot.farmer, c.lot.buyer], ['Ramprasad', 'Salim']);
+});
+
+test('a half word before digits scales with them', () => {
+  const rate = (said) => parseLot(`Mohan pyaz das bori ${said} Raju ko`).rate;
+  assert.deepEqual(['saade 300', 'paune 200', 'sava 100', 'saade teen sau'].map(rate), [350, 175, 125, 350]);
+});
+
 test('next lot confirms the previous one only if its read-back was heard', () => {
   const c = clerk();
   c.say('Ramprasad, tamatar, barah crate, saade teen sau, Salim ko');

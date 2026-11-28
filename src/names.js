@@ -4,10 +4,13 @@ import { tokenize } from './text.js';
 const parts = (name) => tokenize(name).map((t) => t.key).filter((k) => k !== '|');
 const squash = (name) => parts(name).join('');
 // Hindi transliteration sometimes keeps an extra "a" ("raamaprasaad" for Ramprasad).
+// "वर्मा" reads "varma" where the list says "Verma".
 const skeleton = (name) => {
-  const s = squash(name);
+  const s = squash(name).replace(/er/g, 'ar');
   return s.slice(0, 1) + s.slice(1).replace(/a/g, '');
 };
+
+export const sameSound = (a, b) => skeleton(a) === skeleton(b);
 
 function oneEditApart(a, b) {
   if (a === b || Math.abs(a.length - b.length) > 1) return false;

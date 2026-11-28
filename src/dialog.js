@@ -1,7 +1,7 @@
 // The auction conversation. UI and tests both talk to the app through handle().
 import { tokenize } from './text.js';
 import { classify, readNumbers, hasDevanagari, isNameToken, titleCase, CROPS, UNITS } from './parser.js';
-import { matchName } from './names.js';
+import { matchName, sameSound } from './names.js';
 import {
   newLot, saveLot, findLot, setStatus, isComplete, totalPaise, rupees, dueFor, rateRange, unusualRate,
 } from './lots.js';
@@ -19,6 +19,16 @@ export const readback = (lot) =>
 
 // What is still missing, in the order the clerk would expect to be asked.
 function missing(state, lot, now) {
+  // A name that matches for certain is shown in its list spelling straight away.
+  for (const role of ['farmer', 'buyer']) {
+    if (!lot[role] || lot[`${role}Ok`]) continue;
+    const { match } = matchName(lot[role], state[LIST[role]], { fromHindi: lot.hindi });
+    if (match) {
+      lot[role] = match;
+      lot[`${role}Ok`] = true;
+    }
+  }
+
   if (!lot.farmer) return { field: 'farmer', reply: 'Kisan ka naam?' };
   if (!lot.crop) return { field: 'crop', reply: 'Kaunsi fasal?' };
   if (!lot.qty) return { field: 'quantity', reply: 'Kitna maal? Jaise barah crate.' };
@@ -31,12 +41,12 @@ function missing(state, lot, now) {
 
   for (const role of ['farmer', 'buyer']) {
     if (lot[`${role}Ok`]) continue;
-    const found = matchName(lot[role], state[LIST[role]], { fromHindi: hasDevanagari(lot.transcript) });
-    if (found.match) {
-      lot[role] = found.match;
-      lot[`${role}Ok`] = true;
-    } else if (found.options) {
-      const short = found.options.map((n) => n.replace(new RegExp(`^${lot[role]}\\s+`, 'i'), ''));
+    const found = matchName(lot[role], state[LIST[role]], { fromHindi: lot.hindi });
+    if (found.options) {
+      // Say a shared first name once, in the list's spelling.
+      const [first] = found.options[0].split(' ');
+      if (found.options.every((n) => n.startsWith(`${first} `))) lot[role] = first;
+      const short = found.options.map((n) => n.replace(`${lot[role]} `, ''));
       return { field: 'which', role, options: found.options, reply: `${lot[role]}: ${short.join(' ya ')}?` };
     } else {
       const hint = found.near ? ` Ya ${found.near}? Naam dobara boliye.` : '';
@@ -120,7 +130,7 @@ function chooseOption(ask, tokens) {
   const hits = ask.options.filter((name) => {
     const own = tokenize(name).map((t) => t.key);
     const shared = ask.options.every((other) => tokenize(other).some((t) => t.key === own[0]));
-    return own.slice(shared ? 1 : 0).some((part) => keys.includes(part));
+    return own.slice(shared ? 1 : 0).some((part) => keys.some((key) => sameSound(key, part)));
   });
   return hits.length === 1 ? hits[0] : null;
 }
@@ -142,7 +152,7 @@ function answerAsk(state, session, lot, tokens, now) {
   return settle(state, session, updated, now);
 }
 
-function answerQuestion(state, intent, now) {
+function answerQuestion(state, intent, now, fromHindi) {
   if (intent.type === 'rates') {
     const range = rateRange(state, intent.crop, now);
     if (!range) return `Aaj ${intent.crop} ka koi pakka lot nahi hai.`;
@@ -150,7 +160,7 @@ function answerQuestion(state, intent, now) {
     return `Aaj ${intent.crop}: kam se kam ${rupees(range.min)}, zyada se zyada ${rupees(range.max)} rupaye${per}.`;
   }
   if (!intent.name) return 'Kiska? Naam ke saath poochiye.';
-  const found = matchName(intent.name, state[LIST[intent.role]]);
+  const found = matchName(intent.name, state[LIST[intent.role]], { fromHindi });
   if (found.options) return `Kaunsa? ${found.options.join(' ya ')}. Poora naam boliye.`;
   if (!found.match) return `${intent.name} naam ${WHO[intent.role]} list mein nahi hai.`;
   const { lots, total } = dueFor(state, intent.role, found.match, now);
@@ -164,7 +174,8 @@ export function handle({ state, session, text, now = Date.now(), heardReadback =
   const same = (reply) => ({ state, session, reply });
   const intent = classify(text);
   const lot = findLot(state, session.currentId);
-  const open = lot && lot.status !== 'radd' ? lot : null;
+  let open = lot && lot.status !== 'radd' ? lot : null;
+  if (open && hasDevanagari(text)) open = { ...open, hindi: true };
 
   switch (intent.type) {
     case 'empty':
@@ -172,7 +183,7 @@ export function handle({ state, session, text, now = Date.now(), heardReadback =
 
     case 'due':
     case 'rates':
-      return same(answerQuestion(state, intent, now));
+      return same(answerQuestion(state, intent, now, hasDevanagari(text)));
 
     case 'lot': {
       const closed = closePrevious(state, session, heardReadback);

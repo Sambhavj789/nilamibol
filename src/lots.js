@@ -30,6 +30,7 @@ export const newLot = (state, fields, transcript, at) => ({
   rateOptions: null, farmerOk: false, buyerOk: false, rateOk: false,
   status: 'adhoora',
   transcript,
+  hindi: /[\u0900-\u097F]/.test(transcript),
   ...fields,
 });
 

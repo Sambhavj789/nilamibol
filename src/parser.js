@@ -12,39 +12,40 @@ const aliasMap = (groups) => {
 };
 
 export const CROPS = aliasMap({
-  tamatar: 'tamatar tamater tomato tomatar',
-  aloo: 'aloo alu potato',
-  pyaz: 'pyaz pyaaz pyaj kanda onion',
+  tamatar: 'tamatar tamater tomato tomatar tometo',
+  aloo: 'aloo alu potato potaito',
+  pyaz: 'pyaz pyaaz pyaj kanda onion aniyan',
   gobhi: 'gobhi gobi cauliflower',
   baingan: 'baingan bengan brinjal',
   mirch: 'mirch mirchi chilli chili',
 });
 
 export const UNITS = aliasMap({
-  crate: 'crate crates kret cret karet',
-  bori: 'bori boriya boriyan bora bag bags',
+  crate: 'crate crates kret krets cret karet kairet kairets kairat',
+  bori: 'bori boriya boriyan bora bag bags baig katta katte kattha',
   kilo: 'kilo kg kilos kilogram',
-  quintal: 'quintal kvintal kuintal',
+  quintal: 'quintal kvintal kuintal kuntal',
 });
 
 const STOP = new Set(words(`
   ko ne se ka ke ki aur hai hain tha thi rupaye rate bhav bhaav mein me par per bika bika biki becha liya
   kharidar buyer farmer kisan lot nahi nahin haan han galat radd cancel sorry matlab phir fir bhi to ab aaj
+  ret bayar khariddar pharmar phasal kvantiti oke yas kainsal kainsil sori rupae rupya rupye
   wala maal fasal crop quantity are arre accha achha suno chalo wait kitna kitni kitne dena lena kya raha
   rahi laga lagaa total pakka yes no ok theek sahi karo kar do dena lene dene hua gaya ji jee bhai sahab
 `));
 
 const FIELD_WORDS = new Map([
-  ...words('rate bhav bhaav daam').map((w) => [w, 'rate']),
-  ...words('buyer kharidar khareedar').map((w) => [w, 'buyer']),
-  ...words('kisan farmer').map((w) => [w, 'farmer']),
-  ...words('crop fasal').map((w) => [w, 'crop']),
-  ...words('quantity matra').map((w) => [w, 'quantity']),
+  ...words('rate ret bhav bhaav daam').map((w) => [w, 'rate']),
+  ...words('buyer bayar kharidar khareedar khariddar').map((w) => [w, 'buyer']),
+  ...words('kisan farmer pharmar').map((w) => [w, 'farmer']),
+  ...words('crop fasal phasal').map((w) => [w, 'crop']),
+  ...words('quantity kvantiti matra').map((w) => [w, 'quantity']),
 ]);
 
-const YES = new Set(words('haan han ha yes sahi theek thik ok okay pakka'));
+const YES = new Set(words('haan han ha yes yas oke sahi theek thik ok okay pakka'));
 const NO = new Set(words('nahi nahin no na'));
-const CANCEL = new Set(words('galat radd cancel'));
+const CANCEL = new Set(words('galat radd cancel kainsal kainsil'));
 const CORRECTOR = new Set(words('nahi nahin sorry matlab'));
 
 export const isNameToken = (t) =>

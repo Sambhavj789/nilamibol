@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12472f">
+  <title>NilamiBol · boli bolke likhiye</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>NilamiBol</h1>
+    <p>Mandi ki boli, ek saans mein khate mein.</p>
+  </header>
+
+  <nav role="tablist">
+    <button type="button" role="tab" data-tab="tab-lot" aria-selected="true">Boli</button>
+    <button type="button" role="tab" data-tab="tab-totals" aria-selected="false">Hisaab</button>
+    <button type="button" role="tab" data-tab="tab-names" aria-selected="false">Aaj ke naam</button>
+  </nav>
+
+  <p id="notice" role="alert"></p>
+
+  <main id="tab-lot">
+    <section class="now" aria-label="Abhi ka lot">
+      <p id="reply" role="status" aria-live="polite">Neeche "Bolo" dabaye rakhiye aur lot boliye.</p>
+      <p id="transcript"></p>
+
+      <div id="hint">
+        <p>Is kram mein: <strong>kisan, fasal, maal, rate, kharidar "ko"</strong></p>
+        <button type="button" class="example" data-say="Ramprasad, tamatar, barah crate, saade teen sau, Salim ko">Ramprasad, tamatar, barah crate, saade teen sau, Salim ko</button>
+      </div>
+
+      <div id="current" hidden>
+        <span id="status-chip" class="chip"></span>
+        <dl id="fields"></dl>
+        <div class="total-line"><span>Total</span><strong id="total"></strong></div>
+      </div>
+
+      <div id="answers" hidden>
+        <button id="yes" type="button">Haan</button>
+        <button id="no" type="button">Galat</button>
+      </div>
+    </section>
+
+    <form id="typed">
+      <input id="typed-input" type="text" autocomplete="off" aria-label="Lot ya jawab likhiye" placeholder="Bol nahi pa rahe? Yahan likhiye">
+      <button type="submit">Bhejo</button>
+    </form>
+
+    <div class="chips">
+      <button type="button" data-say="rate chaar sau">rate chaar sau</button>
+      <button type="button" data-say="Salim se kitna lena hai">Salim se kitna lena hai</button>
+      <button type="button" data-say="aaj tamatar ka bhav kya raha">tamatar ka bhav</button>
+    </div>
+
+    <h2>Aaj ke lot</h2>
+    <ul id="lots"></ul>
+
+    <div class="tools">
+      <button id="demo" type="button">Demo din bhariye</button>
+      <button id="clear" type="button">Sab mitayein</button>
+      <label>Bhasha
+        <select id="lang"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select>
+      </label>
+      <label><input id="sound" type="checkbox" checked> Jawab bolke</label>
+    </div>
+    <p class="privacy">Data sirf is phone/browser mein rehta hai. Awaaz pehchanne ke liye Chrome audio Google ko bhejta hai.</p>
+
+    <div class="dock">
+      <button id="bolo" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.5-3a5.5 5.5 0 0 1-11 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9z"/></svg>
+        <span id="bolo-label">Bolo</span>
+        <small>dabaye rakhiye</small>
+      </button>
+    </div>
+  </main>
+
+  <main id="tab-totals" hidden>
+    <h2>Kisan ko dena hai</h2>
+    <ul id="by-farmer"></ul>
+    <h2>Kharidar se lena hai</h2>
+    <ul id="by-buyer"></ul>
+    <p class="privacy">Sirf "Pakka" lot gine jaate hain. Commission aur katauti shaamil nahi.</p>
+  </main>
+
+  <main id="tab-names" hidden>
+    <p>Har subah aaj ke kisan aur kharidar. Ek line mein ek naam. Isse app naam sahi pakadti hai.</p>
+    <label class="stack">Kisan<textarea id="farmers" rows="8"></textarea></label>
+    <label class="stack">Kharidar<textarea id="buyers" rows="6"></textarea></label>
+    <button id="save-names" type="button">List save karo</button>
+  </main>
+</body>
+</html>

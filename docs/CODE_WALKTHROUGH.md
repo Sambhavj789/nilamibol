@@ -57,8 +57,8 @@ Sirf screen. User ka text `textContent` se lagta hai, `innerHTML` se kabhi nahi 
 
 | Sawaal | Jawab |
 |---|---|
-| Shor me kya hoga? | Sirf button dabe rehne pe sunta hai, fixed list, ajeeb rate pe check, read-back. Asli mandi me test baaki hai |
+| Shor me kya hoga? | Sirf button dabe rehne pe sunta hai, fixed list, ajeeb rate pe check, read-back. Mandi me ek baar try kiya, chala; shor me accuracy abhi naapi nahi |
 | Galat number save ho gaya? | "rate chaar sau" se sudhaar, "galat" se radd; radd lot dikhta rehta hai |
 | LLM kyun nahi? | Turant, free, bina key, aur har faisla samjhaya ja sakta hai. Paise me andaaza nahi chahiye |
 | Agle lot ka button confirm kyun? | Boli me har baar "haan" ka time nahi. Read-back poora na suna ho toh "Check karo" |
-| Aage kya? | Asli mandi test, offline recognition, sync, commission hisaab |
+| Aage kya? | Arhtiya ke saath pilot, offline recognition, sync, commission hisaab |

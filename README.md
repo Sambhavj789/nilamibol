@@ -51,6 +51,9 @@ Without Docker (Node 20+): `npm start`. Tests: `npm test` (no install step; ther
 
 - Speech recognition and synthesis come from the browser. Chrome sends audio to Google and needs internet. If voice
   is unavailable, the typed box uses the same parser.
+- Chrome often hears mandi words differently ("crate" as "carat", "saade teen sau" as "3:30 sau"). Known
+  forms are handled and tested in `tests/heard.test.js`; "Hinglish (India)" is the default because it did better
+  than "Hindi" with generated test speech. Real voices in a noisy yard have not been measured.
 - The parser is rule based: it handles the mandi sentence and common variations, not free conversation.
 - Not yet tested in a real mandi, so accuracy in noise is unknown.
 - Data stays in one browser. No sync, commission or deductions.

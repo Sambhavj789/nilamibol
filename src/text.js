@@ -84,6 +84,11 @@ export function fold(word) {
 export function tokenize(text) {
   const clean = romanize(text)
     .toLowerCase()
+    // Recognisers write "saade teen" as a clock time. "3:30 sau" is clear; a bare "3:30" could be
+    // 3.5 or 350, so it is dropped and the app asks for the rate.
+    .replace(/\b(\d{1,2}):30\s*(?:sau|sou|so)\b/g, ' sade $1 sau ')
+    .replace(/\b(\d{1,2}):30(?=\s*(?:hazar|hazaar|hajar|thousand))/g, ' sade $1 ')
+    .replace(/\b\d{1,2}:\d{2}\b/g, ' ')
     .replace(/(\d),(?=\d)/g, '$1')
     .replace(/₹/g, ' rupaye ')
     .replace(/\brs\.?(?=[\s\d]|$)/g, ' rupaye ')

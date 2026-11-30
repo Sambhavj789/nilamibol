@@ -96,7 +96,7 @@ sequenceDiagram
 - **Owner-only:** parser/dialog ka core behaviour, hackathon submission material (deck/video script `..\saas\nilamibol-submission`), repo public hai (push, GitHub Pages, submit = founder). Asli mandi/farmer data ya real names/phones code ya prompt me mat daalo.
 - Koi naya package/dependency mat jodo (founder ki permission ke bina). Project zero-dependency hai (`npm install` ki zarurat nahi).
 - Ek code file 500 lines se badi nahi honi chahiye (is project me guard nahi hai, par rule wahi hai; abhi sabse badi file 256 line).
-- Sab 23 tests green rahne chahiye; test kamzor mat karo.
+- Sab 28 tests green rahne chahiye; test kamzor mat karo.
 
 ## 7. Code ka style
 

@@ -14,14 +14,15 @@ const aliasMap = (groups) => {
 export const CROPS = aliasMap({
   tamatar: 'tamatar tamater tomato tomatar tometo',
   aloo: 'aloo alu potato potaito',
-  pyaz: 'pyaz pyaaz pyaj kanda onion aniyan',
+  pyaz: 'pyaz pyaaz pyaj pyas kanda onion aniyan',
   gobhi: 'gobhi gobi cauliflower',
   baingan: 'baingan bengan brinjal',
   mirch: 'mirch mirchi chilli chili',
 });
 
 export const UNITS = aliasMap({
-  crate: 'crate crates kret krets cret karet kairet kairets kairat',
+  // The last row is what Chrome's recogniser actually returns for "crate".
+  crate: 'crate crates kret krets cret karet kairet kairets kairat carat karat grade great gret kah create creat',
   bori: 'bori boriya boriyan bora bag bags baig katta katte kattha',
   kilo: 'kilo kg kilos kilogram',
   quintal: 'quintal kvintal kuintal kuntal',

@@ -29,7 +29,9 @@ export function matchName(spoken, list, { fromHindi = false } = {}) {
   if (exact.length === 1) return { match: exact[0] };
 
   const wanted = parts(spoken);
-  const partial = list.filter((n) => wanted.every((w) => parts(n).includes(w)));
+  // Recognisers split one name in two ("Shiv Kumar" for the list's "Shivkumar Yadav").
+  const opensWith = (n) => parts(n).some((_, i) => parts(n).slice(0, i + 1).join('') === squash(spoken));
+  const partial = list.filter((n) => wanted.every((w) => parts(n).includes(w)) || opensWith(n));
   if (partial.length === 1) return { match: partial[0] };
   if (partial.length > 1) return { options: partial };
 

@@ -18,14 +18,15 @@ const ENGLISH = {
 };
 const MULTIPLIERS = { sau: 100, hundred: 100, hazar: 1000, hajar: 1000, thousand: 1000, thousa: 1000, lakh: 100000, lac: 100000 };
 const BASES = { dedh: 1.5, derh: 1.5, dhai: 2.5, adhai: 2.5, arhai: 2.5 };
-const OFFSETS = { sava: 0.25, sade: 0.5, sadhe: 0.5, sarhe: 0.5, paune: -0.25 };
+// "sari" is how the recogniser often writes "saade" ("साड़ी 300"); read as 300 it would be a wrong rate.
+const OFFSETS = { sava: 0.25, sade: 0.5, sadhe: 0.5, sarhe: 0.5, sari: 0.5, paune: -0.25 };
 
 // These are also ordinary Hindi words ("likh do", "ke saath"), so alone they are not amounts.
 const AMBIGUOUS = new Set(['do', 'ek', 'sat', 'sath', 'tera', 'bara', 'one']);
 
 const RUPEE = new Set(['rupaye', 'rupae', 'rupye', 'rupay', 'rupya', 'rupaya', 'rupaiya', 'rupaiye', 'rupe', 'rupee', 'rupees', 'rupis', 'rs', 'inr'].map(fold));
 const UNITS = new Set(
-  ['crate', 'crates', 'kret', 'krets', 'cret', 'karet', 'kairet', 'kairets', 'kairat', 'katta', 'katte', 'kattha', 'baig', 'kuntal', 'quintal', 'kvintal', 'kuintal', 'bora', 'boriya', 'boriyan', 'bag', 'bags', 'kilogram', 'kilo', 'kg', 'gram', 'gm', 'litre', 'liter', 'packet', 'pocket', 'piece', 'pis', 'pcs', 'dozen', 'darjan', 'bori', 'box', 'dabba', 'peti', 'bottle', 'meter', 'baje', 'tarikh', 'din', 'mahine'].map(fold),
+  ['crate', 'crates', 'kret', 'krets', 'cret', 'karet', 'kairet', 'kairets', 'kairat', 'carat', 'karat', 'grade', 'great', 'gret', 'kah', 'create', 'creat', 'katta', 'katte', 'kattha', 'baig', 'kuntal', 'quintal', 'kvintal', 'kuintal', 'bora', 'boriya', 'boriyan', 'bag', 'bags', 'kilogram', 'kilo', 'kg', 'gram', 'gm', 'litre', 'liter', 'packet', 'pocket', 'piece', 'pis', 'pcs', 'dozen', 'darjan', 'bori', 'box', 'dabba', 'peti', 'bottle', 'meter', 'baje', 'tarikh', 'din', 'mahine'].map(fold),
 );
 
 export const isRupeeWord = (token) => !!token && RUPEE.has(token.key);

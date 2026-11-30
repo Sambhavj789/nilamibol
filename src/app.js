@@ -2,7 +2,7 @@
 // Spoken or typed text reaches the page through textContent, never innerHTML.
 import { handle, resume, newSession } from './dialog.js';
 import {
-  emptyState, findLot, setStatus, totalPaise, totalsBy, rupees, slipText, isComplete, STATUS_LABEL,
+  emptyState, findLot, setStatus, totalPaise, totalsBy, confirmedToday, rupees, slipText, isComplete, STATUS_LABEL,
 } from './lots.js';
 import { demoDay } from './demo.js';
 import { createHoldListener, canListen, speak, stopSpeaking } from './voice.js';
@@ -62,29 +62,56 @@ function press() {
 }
 const release = () => listener?.release();
 
-function fieldRow(label, value) {
-  const row = el('div');
-  row.append(el('dt', '', label), el('dd', value ? '' : 'blank', value ?? '?'));
-  return row;
+// What the slip showed last time, so only the line that just changed is written in again.
+let shown = { id: null, values: [], status: null };
+
+// The question the app is asking, mapped to the slip line it is about.
+const ASKED_LINE = { farmer: 0, crop: 1, quantity: 2, unit: 2, rate: 3, buyer: 4 };
+
+function slipLines(lot) {
+  return [
+    ['Kisan', lot?.farmer],
+    ['Fasal', lot?.crop],
+    ['Maal', lot?.qty ? `${lot.qty} ${lot.unit ?? '?'}` : null],
+    ['Rate', lot?.ratePaise ? `₹${rupees(lot.ratePaise)}` : null],
+    ['Kharidar', lot?.buyer],
+  ];
 }
 
 function renderCurrent() {
   const lot = findLot(state, session.currentId);
-  $('current').hidden = !lot;
+  const lines = slipLines(lot);
+  const sameLot = !!lot && lot.id === shown.id;
+  const ask = lot?.status === 'adhoora' ? session.ask : null;
+  const asked = ask ? ASKED_LINE[ask.role ?? ask.field] : undefined;
+
+  $('fields').replaceChildren(...lines.map(([label, value], i) => {
+    const row = el('div');
+    row.append(el('dt', '', label), el('dd', value ? '' : 'blank', value ?? ''));
+    row.classList.toggle('fresh', !!lot && !!value && (!sameLot || shown.values[i] !== value));
+    row.classList.toggle('asked', i === asked);
+    row.style.setProperty('--i', sameLot ? 0 : i);
+    return row;
+  }));
+  $('total').textContent = lot && totalPaise(lot) ? `₹${rupees(totalPaise(lot))}` : '—';
+
+  const stamp = $('status-chip');
+  const changed = !sameLot || shown.status !== lot?.status;
+  stamp.hidden = !lot;
+  stamp.textContent = lot ? STATUS_LABEL[lot.status] : '';
+  stamp.className = lot ? `stamp ${lot.status}${changed ? ' thump' : ''}` : 'stamp';
+  $('slip').className = lot ? `slip ${lot.status}` : 'slip';
+
   $('hint').hidden = !!lot;
   $('answers').hidden = !lot || lot.status === 'radd';
-  if (!lot) return;
-  $('status-chip').textContent = STATUS_LABEL[lot.status];
-  $('status-chip').className = `chip ${lot.status}`;
-  $('fields').replaceChildren(
-    fieldRow('Kisan', lot.farmer),
-    fieldRow('Fasal', lot.crop),
-    fieldRow('Maal', lot.qty ? `${lot.qty} ${lot.unit ?? '?'}` : null),
-    fieldRow('Rate', lot.ratePaise ? `₹${rupees(lot.ratePaise)}` : null),
-    fieldRow('Kharidar', lot.buyer),
-  );
-  $('total').textContent = totalPaise(lot) ? `₹${rupees(totalPaise(lot))}` : '—';
-  $('yes').disabled = lot.status === 'pakka';
+  $('yes').disabled = lot?.status === 'pakka';
+  shown = { id: lot?.id ?? null, values: lines.map(([, value]) => value), status: lot?.status ?? null };
+}
+
+function renderTally() {
+  const lots = confirmedToday(state, Date.now());
+  $('tally-total').textContent = `₹${rupees(lots.reduce((sum, l) => sum + totalPaise(l), 0))}`;
+  $('tally-count').textContent = `${lots.length} pakke lot`;
 }
 
 function shareSlip(text) {
@@ -147,6 +174,7 @@ function renderLots() {
 function render() {
   renderCurrent();
   renderLots();
+  renderTally();
 }
 
 function fillNames() {

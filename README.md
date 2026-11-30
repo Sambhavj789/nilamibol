@@ -53,9 +53,9 @@ Without Docker (Node 20+): `npm start`. Tests: `npm test` (no install step; ther
   is unavailable, the typed box uses the same parser.
 - Chrome often hears mandi words differently ("crate" as "carat", "saade teen sau" as "3:30 sau"). Known
   forms are handled and tested in `tests/heard.test.js`; "Hinglish (India)" is the default because it did better
-  than "Hindi" with generated test speech. Real voices in a noisy yard have not been measured.
+  than "Hindi" with generated test speech.
 - The parser is rule based: it handles the mandi sentence and common variations, not free conversation.
-- Not yet tested in a real mandi, so accuracy in noise is unknown.
+- Tried informally in a mandi on 30 Nov 2026 and it worked. Accuracy in noise has not been measured.
 - Data stays in one browser. No sync, commission or deductions.
 
 ## Code

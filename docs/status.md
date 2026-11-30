@@ -9,11 +9,11 @@
 - Demo video (2:39) and pitch deck, kept outside this repository
 
 ## Not verified
-- A human voice through a real microphone; use in a real mandi
+- Accuracy in noise, and use by a mandi clerk (founder tried it in a mandi on 30 Nov: worked)
 
 ## Next
 **Founder:** watch the demo video once with sound, then upload to YouTube (unlisted or public).
-**Founder:** approve merge and push of `ui/ledger-polish`, then submit once by 30 Nov 2026 23:59.
+**Founder:** submit once by 30 Nov 2026 23:59.
 **Founder:** optional live link: repository Settings, Pages, branch main, root (404 on 30 Nov).
 
 ## Verify

@@ -133,7 +133,7 @@ Note: is repo me `AGENTS.md`, `docs/00-index.md`, `docs/START_HERE.md` nahi hain
 
 ## 11. AI, jawab is format me do (zaroori)
 
-```text
+````text
 1. Pehle 3-5 lines: kya badloge aur kyun.
 2. Har badli hui file POORI likho (sirf snippet nahi), is header ke saath:
    ### FILE: relative/path/from/project/root.ext
@@ -143,4 +143,4 @@ Note: is repo me `AGENTS.md`, `docs/00-index.md`, `docs/START_HERE.md` nahi hain
 3. File delete karni ho to:  ### DELETE: relative/path
 4. Naya package, naya folder structure ya rules (section 6) todna pade to code mat likho, pehle pucho.
 5. Jo tests badle ya jode, unhe bhi FILE format me do. Aakhir me batao kaunsa check command chalana hai.
-```
+````
